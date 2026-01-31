@@ -21,10 +21,10 @@ public class StockService {
 
     @Autowired
     StockJpaRespository stockJpaRespository;
-    private String url="https://c4rm9elh30.execute-api.us-east-1.amazonaws.com/default/cachedPriceData";
 
     public double getStockPrice(String ticker)
     {
+        String url="";
         String url2= url+"?ticker="+ticker;
 
         StockResponse stockResponse=restTemplate.getForObject(url2, StockResponse.class);
